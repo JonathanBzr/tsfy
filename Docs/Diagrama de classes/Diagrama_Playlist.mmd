@@ -1,0 +1,51 @@
+```mermaid
+classDiagram
+class Usuario {
+  - String cpf
+  - String nome
+  - String senha
+  - Playlist[] playlists
+  + getCpf()
+  + getNome()
+  + getSenha()
+  + getPlaylists()
+  + autenticar(cpf, senha)
+}
+class Playlist {
+  - Usuario dono
+  - String nome
+  - String descricao
+  - Musica[] musicas
+  - int tamanho
+  + adicionarMusica(m: Musica)
+  + removerMusica(m: Musica)
+  + buscarPorTitulo(titulo: String): Musica
+  + listarMusicas(): Musica[]
+  + getQuantidade(): int
+}
+class Musica {
+  - String titulo
+  - String compositor
+  - String interprete
+  - double duracao
+  + getTitulo()
+}
+class UsuarioControlador {
+  - ArrayList~Usuario~ todosOsPerfis
+  + criarNovoUsuario(cpf, nome, senha)
+  + autenticar(cpf, senha): Usuario
+}
+class PlaylistControlador {
+  - Playlist[] minhasPlaylists
+  + criarPlaylist(dono, nome, descricao)
+  + adicionarMusicaAPlaylist(usuario, playlist, musica)
+  + removerMusicaAPlaylist(usuario, playlist, musica)
+  + listarMusicasDaPlaylist(usuario, playlist): Musica[]
+}
+
+Usuario "1" -- "0..*" Playlist : dono
+Playlist "1" o-- "0..*" Musica : contem
+UsuarioControlador ..> Usuario : cria/valida
+PlaylistControlador ..> Playlist : gerencia
+PlaylistControlador ..> Musica : manipula
+```
